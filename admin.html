@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Správa aktualit | OSA karate</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Hlavička administrace -->
+    <header>
+        <div class="wrap top">
+
+            <a class="brand" href="index.html">
+                <img src="assets/logo.png" alt="Logo">
+
+                <span>
+                    Olomoucká sportovní akademie karate
+                    <small>Administrace aktualit</small>
+                </span>
+            </a>
+
+            <nav>
+                <a href="index.html">← Zpět na web</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- Hlavní obsah administrace -->
+    <main class="adminmain">
+
+        <h1>Přidat aktualitu</h1>
+
+        <p class="notice">
+            Tato jednoduchá správa ukládá příspěvek přímo do repozitáře
+            GitHub. Přístup má pouze držitel oprávnění zapisovat do
+            repozitáře. Token se nikam trvale neukládá.
+
+            <strong>Nevkládejte token do veřejného kódu.</strong>
+        </p>
+
+
+        <!-- Formulář pro publikování aktuality -->
+        <form id="form">
+
+            <label for="repo">
+                GitHub repozitář (uživatel/název)
+            </label>
+
+            <input
+                id="repo"
+                required
+                placeholder="např. akademie/karate-web"
+                pattern="[^/ ]+/[^/ ]+"
+            >
+
+
+            <label for="branch">
+                Větev
+            </label>
+
+            <input
+                id="branch"
+                value="main"
+                required
+            >
+
+
+            <label for="token">
+                GitHub fine-grained token (Contents: Read and write)
+            </label>
+
+            <input
+                id="token"
+                type="password"
+                required
+                autocomplete="off"
+            >
+
+
+            <label for="title">
+                Nadpis
+            </label>
+
+            <input
+                id="title"
+                maxlength="120"
+                required
+            >
+
+
+            <label for="date">
+                Datum
+            </label>
+
+            <input
+                id="date"
+                type="date"
+                required
+            >
+
+
+            <label for="text">
+                Text aktuality
+            </label>
+
+            <textarea
+                id="text"
+                required
+                maxlength="10000"
+            ></textarea>
+
+
+            <button type="submit" id="submit">
+                Publikovat aktualitu
+            </button>
+
+
+            <!-- Zpráva o výsledku publikování -->
+            <div
+                id="status"
+                class="status"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+        </form>
+
+
+        <!-- Bezpečnostní upozornění -->
+        <p class="muted">
+            Poznámka: Tento způsob je určen pro jednoho správce.
+            GitHub Pages nemá vlastní databázi ani zabezpečené přihlášení.
+            Token zadávejte pouze na důvěryhodném zařízení.
+        </p>
+
+    </main>
+
+
+    <!-- JavaScript administrace -->
+    <script src="admin.js"></script>
+
+</body>
+</html>

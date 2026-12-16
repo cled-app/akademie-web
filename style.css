@@ -1,0 +1,572 @@
+
+/* =========================================
+   ZÁKLADNÍ NASTAVENÍ
+========================================= */
+
+:root {
+    --blue: #123b72;
+    --deep: #0a2347;
+    --bright: #3978b7;
+    --pale: #edf5fc;
+    --ink: #172b42;
+    --muted: #65758a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    font: 16px/1.65 system-ui, -apple-system, Segoe UI, sans-serif;
+}
+
+a {
+    color: inherit;
+}
+
+.wrap {
+    max-width: 1120px;
+    margin: auto;
+    padding: 0 24px;
+}
+
+
+/* =========================================
+   HLAVIČKA
+========================================= */
+
+header {
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    box-shadow: 0 3px 24px #0a23470e;
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 94px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    text-decoration: none;
+    color: var(--deep);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.brand img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+}
+
+.brand small {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+
+/* =========================================
+   NAVIGACE
+========================================= */
+
+nav {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    font-weight: 650;
+    font-size: 14px;
+}
+
+nav a:hover,
+.textlink:hover {
+    color: var(--bright);
+}
+
+
+/* Úvodní sekce */
+.hero {
+    background:
+        linear-gradient(110deg, #092447ee, #164f88e8),
+        radial-gradient(circle at 85% 30%, #76b6ea, transparent 55%);
+    color: white;
+    padding: 105px 0 115px;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero-text h1 {
+    font-size: clamp(40px, 6vw, 70px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+    margin: 20px 0;
+}
+
+.hero-text p {
+    max-width: 590px;
+    font-size: 18px;
+    color: #dce9f7;
+}
+
+.hero em {
+    font-style: normal;
+    color: #a7d6ff;
+}
+
+.hero .eyebrow {
+    color: #9bcef8;
+}
+
+.hero-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-logo img {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    max-height: 340px;
+    object-fit: contain;
+}
+
+/* Mobilní zobrazení úvodní sekce */
+@media (max-width: 780px) {
+    .hero {
+        padding: 70px 0;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hero-logo img {
+        max-width: 220px;
+        max-height: 220px;
+    }
+}
+
+
+/* =========================================
+   OBECNÉ SEKCE
+========================================= */
+
+.section {
+    padding: 85px 0;
+    scroll-margin-top: 95px;
+}
+
+.pale {
+    background: var(--pale);
+}
+
+h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    color: var(--deep);
+    margin: 8px 0 28px;
+}
+
+h3 {
+    color: var(--deep);
+    margin-top: 0;
+}
+
+.sectionhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+}
+
+.textlink {
+    font-weight: 700;
+    text-decoration: none;
+    margin-bottom: 28px;
+    color: var(--blue);
+}
+
+
+/* =========================================
+   AKTUALITY
+========================================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e0e9f2;
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: 0 9px 25px #153d6b0b;
+}
+
+.card time {
+    font-size: 13px;
+    color: var(--bright);
+    font-weight: 800;
+}
+
+.card h3 {
+    margin: 12px 0;
+}
+
+.card p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   TALENTOVANÁ MLÁDEŽ
+========================================= */
+
+.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+/* Logo akademie vpravo */
+
+.youth-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+}
+
+.youth-logo img {
+    display: block;
+    width: 100%;
+    max-width: 380px;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+/* Původní styl kartičky – zachován pro případ dalšího použití */
+
+.feature {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 16px 40px #153d6b12;
+}
+
+.featureicon {
+    font-size: 48px;
+}
+
+
+/* =========================================
+   KONTAKT
+========================================= */
+
+.contactgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: start;
+}
+
+.contactbox {
+    background: var(--pale);
+    padding: 30px;
+    border-radius: 14px;
+}
+
+
+/* =========================================
+   HLAVNÍ TRENÉŘI
+========================================= */
+
+.trainers {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 40px;
+
+    /* Celá šířka kontejneru kontaktů */
+    width: 100%;
+
+    margin-top: 55px;
+    padding: 30px;
+
+    background: var(--pale);
+    border-radius: 18px;
+}
+
+.trainers-photo {
+    width: 100%;
+}
+
+.trainers-photo img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+}
+
+.trainers-info {
+    width: 100%;
+}
+
+.trainers-info h3 {
+    font-size: 27px;
+    margin: 12px 0 20px;
+}
+
+.trainers-info ul {
+    padding-left: 22px;
+    line-height: 2;
+    font-weight: 650;
+    color: var(--blue);
+}
+
+
+/* =========================================
+   OSTATNÍ
+========================================= */
+
+.muted {
+    color: var(--muted);
+}
+
+
+/* =========================================
+   PODPORA
+========================================= */
+
+.support {
+    border: 2px dashed #bbd2e7;
+    border-radius: 12px;
+    padding: 38px;
+    text-align: center;
+    color: #7089a2;
+    background: #fff;
+    margin-top: 30px;
+}
+
+
+/* =========================================
+   LOGA PARTNERŮ
+========================================= */
+
+.partnergrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 28px;
+    align-items: stretch;
+}
+
+.partner {
+    height: 190px;
+    min-height: 190px;
+    padding: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: white;
+    border: 1px solid #d5e1ed;
+    border-radius: 14px;
+}
+
+.partner img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 85%;
+    max-height: 110px;
+    object-fit: contain;
+}
+
+
+/* =========================================
+   PATIČKA
+========================================= */
+
+footer {
+    background: var(--deep);
+    color: #cddbed;
+    padding: 27px 0;
+    font-size: 13px;
+}
+
+.foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.foot a {
+    color: white;
+}
+
+
+/* =========================================
+   ADMINISTRACE
+========================================= */
+
+.adminmain {
+    max-width: 790px;
+    margin: 60px auto;
+    padding: 0 24px 80px;
+}
+
+.adminmain label {
+    display: block;
+    font-weight: 700;
+    margin: 18px 0 7px;
+}
+
+.adminmain input,
+.adminmain textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #a9bdd2;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.adminmain textarea {
+    min-height: 170px;
+}
+
+.adminmain button {
+    background: var(--blue);
+    color: white;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.notice {
+    background: var(--pale);
+    padding: 18px;
+    border-radius: 8px;
+}
+
+.status {
+    margin-top: 16px;
+    font-weight: 700;
+    white-space: pre-wrap;
+}
+
+code {
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   RESPONZIVNÍ ZOBRAZENÍ – MOBILY A TABLETY
+========================================= */
+
+@media (max-width: 780px) {
+
+    /* Hlavička */
+
+    .top {
+        flex-direction: column;
+        padding-top: 12px;
+        padding-bottom: 18px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 10px 18px;
+    }
+
+    /* Úvod */
+
+    .hero {
+        padding: 70px 0;
+    }
+
+    /* Sekce a karty */
+
+    .cards,
+    .two,
+    .contactgrid,
+    .partnergrid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .sectionhead {
+        display: block;
+    }
+
+    /* Logo v sekci mládeže */
+
+    .youth-logo {
+        min-height: 200px;
+    }
+
+    .youth-logo img {
+        max-width: 260px;
+        max-height: 240px;
+    }
+
+    /* Trenéři */
+
+    .trainers {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 22px;
+    }
+
+    .trainers-photo img {
+        max-height: 380px;
+    }
+
+    /* Patička */
+
+    .foot {
+        flex-direction: column;
+    }
+
+}
